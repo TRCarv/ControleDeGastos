@@ -1,0 +1,9 @@
+# Ambientes virtuais e cache
+venv/
+__pycache__/
+
+# Variáveis de ambiente (Segurança)
+.env
+
+# Banco de dados local
+dados.db
