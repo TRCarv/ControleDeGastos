@@ -1,9 +1,9 @@
 import telebot
-# import sqlite3
 from datetime import date
 from dotenv import load_dotenv
 import os
 from banco import BancoDeDados
+import threading
 
 
 
@@ -43,6 +43,18 @@ def receber_mensagem(mensagem):
     else:
         bot.reply_to(mensagem, "ℹ️ Formato incorreto. Por favor, envie a Categoria e o Valor separados por um espaço.\nExemplo: Padaria 25,90")
 
-print("🤖 Bot iniciado! Aguardando mensagens...")
-# Fica em loop procurando mensagens
-bot.polling()
+def encerrar_bot():
+    print("Tempo limite atingido. Encerrando bot...")
+    # Finaliza o processo do Python
+    os._exit(0)
+
+if __name__ == "__main__":
+    # Define que o bot vai rodar por, por exemplo, 5 minutos
+    # tempo suficiente para baixar tudo que foi enviado no dia
+    timer = threading.Timer(300, encerrar_bot)
+    timer.start()
+    
+    print("Bot iniciado por 5 minutos para processar pendências...")
+    bot.polling()
+
+

@@ -18,4 +18,14 @@ class BancoDeDados:
         except Exception as e:
             print(f"Erro ao interagir com o banco: {e}")
             return False
+    
+    def inserir_receita(self, categoria, data, valor):
         
+        try:
+            with self.conectar() as con:
+                cur = con.cursor()
+                query = "INSERT INTO Receitas (categoria, adicionado_em, valor) VALUES(?,?,?)"
+                cur.execute(query,(categoria,data,valor))
+            return True
+        except Exception as e:
+            print(f"Erro ao inserir receita: {e}")   
